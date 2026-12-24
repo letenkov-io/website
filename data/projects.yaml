@@ -1,2 +1,37 @@
 schema_version: 1
-projects: []
+projects:
+  - slug: threads-mcp-spring-ai
+    repository: letenkov/threads-mcp-spring-ai
+    category: ai-mcp
+    source_kind: original
+    maturity: preview
+    featured: true
+    reviewed_on: "2026-12-24"
+    release: v0.3.0
+    description:
+      ru: Читайте публикации и ответы, следите за метриками аккаунта Threads в локальном MCP-клиенте.
+      en: Read posts and replies and track metrics for a Threads account from a local MCP client.
+
+  - slug: ai-business-ui
+    repository: letenkov/ai-business-ui
+    category: developer-experience
+    source_kind: original
+    maturity: stable
+    featured: true
+    reviewed_on: "2026-12-24"
+    release: v1.0.0
+    demo: https://letenkov.github.io/ai-business-ui-demo-crm/
+    description:
+      ru: Собирайте рабочие экраны на React и TypeScript из 17 компонентов для навигации, форм, таблиц и показателей.
+      en: Build React and TypeScript workspaces with 17 components for navigation, forms, tables and metrics.
+
+  - slug: ai-revenue-recovery
+    repository: letenkov/ai-revenue-recovery-starter
+    category: data-engineering
+    source_kind: original
+    maturity: experimental
+    featured: true
+    reviewed_on: "2026-12-24"
+    description:
+      ru: Сверяйте оказанные услуги со счетами и проверяйте расхождения по исходным строкам CSV и условиям договора.
+      en: Compare services delivered with invoices and trace discrepancies to CSV rows and contract terms.

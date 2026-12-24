@@ -2,7 +2,7 @@
 title: Documentation
 ---
 
-This documentation explains how the site is maintained and how project information is reviewed. Project-specific installation and operating guides will be linked from their verified project entries.
+Open a project's README in the [project catalog]({{< relref "/projects" >}}) for installation and setup instructions.
 
 ## Content and provenance
 

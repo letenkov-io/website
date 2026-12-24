@@ -1,0 +1,36 @@
+{{/* Adapt the pinned Hextra 0.9.7 loader without copying its FlexSearch implementation.
+     Wait for the index before searching, including paste and mobile input. */}}
+{{- if ne site.Params.search.enable false -}}
+  {{- $source := (resources.Get "js/flexsearch.js").Content -}}
+  {{- $init := "el.addEventListener('focus', init);" -}}
+  {{- $key := "el.addEventListener('keyup', search);" -}}
+  {{- if not (and (in $source $init) (in $source $key)) -}}
+    {{- errorf "Review the search loader after updating Hextra" -}}
+  {{- end -}}
+  {{- $source = replace $source $init "el.addEventListener('focus', ensureIndex);" -}}
+  {{- $source = replace $source $key "el.addEventListener('input', searchWhenReady);" -}}
+  {{- $loader := `
+    let ready;
+    function ensureIndex() {
+      if (!ready) ready = preloadIndex().catch(error => {
+        ready = null;
+        console.error(error);
+      });
+      return ready;
+    }
+    async function searchWhenReady(event) {
+      const field = event.target;
+      const query = field.value;
+      await ensureIndex();
+      if (ready && field === document.activeElement && field.value === query) search(event);
+    }
+  ` -}}
+  {{- $source = replaceRE `(?s)function init\(e\) \{.*?\n  \}` $loader $source -}}
+  {{- if not (in $source "function ensureIndex()") }}{{ errorf "Missing Hextra search initializer" }}{{ end -}}
+  {{- $template := resources.FromString "js/lab-search.js" $source -}}
+  {{- $script := $template | resources.ExecuteAsTemplate (printf "%s.search.js" .Language.Lang) . -}}
+  {{- if hugo.IsProduction }}{{ $script = $script | minify | fingerprint }}{{ end -}}
+  {{- $library := resources.Get "lib/flexsearch/flexsearch.bundle.min.js" | fingerprint -}}
+  <script defer src="{{ $library.RelPermalink }}" integrity="{{ $library.Data.Integrity }}"></script>
+  <script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+{{- end -}}

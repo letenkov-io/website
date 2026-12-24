@@ -13,4 +13,6 @@ An independent engineering lab for open-source software, platform and data engin
   {{< card link="about" title="About" icon="user" >}}
 {{< /cards >}}
 
-Source code and canonical releases live on [GitHub](https://github.com/letenkov-io). For consulting and professional context, visit [letenkov.ru](https://letenkov.ru).
+{{< projects >}}
+
+For consulting and professional context, visit [letenkov.ru](https://letenkov.ru).

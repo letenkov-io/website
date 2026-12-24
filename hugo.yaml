@@ -46,7 +46,7 @@ languages:
         - name: Документация
           pageRef: /docs
           weight: 3
-        - name: Обо мне
+        - name: О проекте
           pageRef: /about
           weight: 4
         - name: Поиск
