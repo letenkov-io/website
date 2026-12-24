@@ -13,19 +13,24 @@ hugo server
 Build the static site:
 
 ```sh
-hugo --gc --minify
+python3 -m pip install PyYAML==6.0.2
+python3 scripts/check_catalog.py
+hugo --gc --minify --cleanDestinationDir --baseURL https://example.invalid/
+python3 scripts/check_site.py
 ```
 
-The output is written to `public/`. Hugo may need network access the first time it downloads the Hextra module.
+Use a Python virtual environment (CI uses Python 3.12). The build cleans the generated `public/` directory. Hugo may need network access the first time it downloads the Hextra module. The checks cover the curated schema, paired routes, internal links and anchors. Public visibility and release links require manual review.
 
 ## Content
 
-- `content/projects/` contains the selected project catalog landing page.
+- Each `data/projects.yaml` slug needs matching `content/projects/<slug>.md` and `<slug>.en.md` pages. Keep titles identical and include `{{< projects >}}` before the localized use case and limitations.
+- The same shortcode renders the full catalog on the section index and only featured records on the homepage. Supply both description languages, add labels in `i18n/` and omit the release tag until a public release exists. The README link is derived from the repository name.
 - `data/projects.yaml` is the curated project source. Add entries only after verifying public visibility, provenance, description, and maturity and obtaining maintainer approval.
 - `content/research/` contains reproducible engineering investigations. Do not publish planned work as completed results.
 - `content/docs/` documents site conventions and links to project-specific canonical documentation.
 - Russian source files use the default unsuffixed names; English translations use Hugo's `.en.md` suffix (for example, `page.en.md` and `_index.en.md`).
-- `docs/planning/` contains the proposed development plan and is not published as website content.
+- [Planning](docs/planning/README.md) and [implementation notes](docs/IMPLEMENTATION-STATE.md) are internal repository documents outside Hugo content.
+- The [search partial](layouts/partials/scripts/search.html) adapts Hextra 0.9.7 to wait for the local index and handle pasted queries. Recheck the loader and browser search when upgrading Hextra.
 
 ## Review and publishing
 
