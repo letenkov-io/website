@@ -1,35 +1,17 @@
 ---
-title: Technical Notes
+title: Letenkov I/O — независимая инженерная лаборатория
 toc: false
 ---
-This site contains engineering reflections, architectural reasoning,
-and system-level insights focused on complex platforms.
 
-It is not a portfolio.  
-It is a place for structured thinking about systems
-when they move from experimentation to long-term operation.
+Независимая инженерная лаборатория: открытое программное обеспечение, платформенная и data engineering, системы ИИ, интеграции MCP и практические исследования. Здесь мы описываем инженерные решения, проверенные результаты и границы имеющихся данных.
 
-## What you will find here
-
-- Architectural trade-offs and decision patterns  
-- Notes on platform evolution and operational stability  
-- Reasoning about scale, change, and responsibility  
-- Engineering context without implementation details  
-
-The focus is not on tools or frameworks,
-but on consequences, constraints, and system behavior over time.
-
-## Explore
+## Разделы
 
 {{< cards >}}
-  {{< card link="docs" title="Technical Notes" icon="book-open" >}}
-  {{< card link="about" title="About the Author" icon="user" >}}
+  {{< card link="projects" title="Проекты" icon="code" >}}
+  {{< card link="research" title="Исследования" icon="beaker" >}}
+  {{< card link="docs" title="Документация" icon="book-open" >}}
+  {{< card link="about" title="О проекте" icon="user" >}}
 {{< /cards >}}
 
-## About
-
-Eugene Letenkov works in an advisory role with engineering
-and data platforms at the stage where the cost of mistakes
-outweighs the cost of development.
-
-For professional context and contact information, see https://letenkov.ru
+Исходный код и официальные релизы находятся на [GitHub](https://github.com/letenkov-io). Информация об услугах и профессиональной деятельности — на сайте [letenkov.ru](https://letenkov.ru).
