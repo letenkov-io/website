@@ -1,0 +1,39 @@
+{{- $page := .Page -}}
+{{- $projects := site.Data.projects.projects -}}
+{{- if $page.IsHome -}}
+  {{- $projects = where $projects "featured" true -}}
+{{- else if $page.IsPage -}}
+  {{- $projects = where $projects "slug" $page.File.TranslationBaseName -}}
+  {{- if ne (len $projects) 1 }}{{ errorf "Expected one catalog entry for %s" $page.Path }}{{ end -}}
+{{- end -}}
+{{- range $projects -}}
+  {{- $project := . -}}
+  {{- $detail := site.GetPage (printf "/projects/%s" .slug) -}}
+  {{- if not $detail }}{{ errorf "Missing %s page for %s" site.Language.Lang .slug }}{{ end -}}
+  {{- if not (findRE "^(letenkov|letenkov-io)/[A-Za-z0-9][A-Za-z0-9._-]*$" .repository) -}}
+    {{- errorf "Invalid repository for %s" .slug -}}
+  {{- end -}}
+  {{- $repo := printf "https://github.com/%s" .repository -}}
+  {{- $summary := index .description site.Language.Lang -}}
+  {{- if not $summary }}{{ errorf "Missing %s summary for %s" site.Language.Lang .slug }}{{ end -}}
+  <div class="lab-project">
+    {{ if not $page.IsPage }}<h2><a href="{{ $detail.RelPermalink }}">{{ $detail.Title }}</a></h2>{{ end }}
+    <div class="lab-meta">
+      {{ range slice .category .source_kind .maturity }}
+        {{ $label := T (printf "lab-%s" .) }}
+        {{ if not $label }}{{ errorf "Unknown label %s for %s" . $project.slug }}{{ end }}
+        <span>{{ $label }}</span>
+      {{ end }}
+    </div>
+    <p>{{ $summary }}</p>
+    {{ if not $page.IsHome }}
+      <div class="lab-links">
+        <a href="{{ $repo }}">{{ .repository }}</a>
+        <a href="{{ $repo }}#readme">README</a>
+        {{ with .release }}<a href="{{ $repo }}/releases/tag/{{ . }}">{{ T "lab-release" }} {{ . }}</a>{{ end }}
+        {{ with .demo }}<a href="{{ . }}">{{ T "lab-demo" }}</a>{{ end }}
+      </div>
+      {{ if $page.IsPage }}<small>{{ T "lab-reviewed" }} <time datetime="{{ .reviewed_on }}">{{ .reviewed_on }}</time></small>{{ end }}
+    {{ end }}
+  </div>
+{{- end -}}

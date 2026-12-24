@@ -1,20 +1,12 @@
 ---
-title: About
+title: О проекте
 type: about
 ---
-This space exists to document how complex engineering systems are reasoned about, not how they are implemented.
 
-Letenkov I/O is a collection of technical notes, architectural reflections, and system-level observations focused on platforms that have moved beyond experimentation and entered long-term operation.
+Letenkov I/O — независимая инженерная лаборатория. Здесь мы изучаем, как проектировать и сопровождать платформы данных, системы ИИ и интеграции MCP.
 
-The emphasis here is on decision-making under constraints, trade-offs at scale, operational responsibility, and the long-term consequences of architectural choices. Tools and frameworks are discussed only insofar as they shape system behavior over time.
+В [каталоге проектов]({{< relref "/projects" >}}) описаны задачи, которые решает каждый инструмент, и ограничения его применения. В карточках указаны происхождение и зрелость проектов.
 
-This is not a portfolio of code and not a product blog.
-It is a record of thinking about systems where the cost of mistakes outweighs the cost of development and where clarity matters more than speed.
+## Об авторе
 
-About the author
-
-Eugene Letenkov works in an advisory role with engineering and data platforms during transitional and critical phases. His work focuses on making complex systems predictable, manageable, and sustainable as organizations grow.
-
-For professional background and contact information, see
-[https://letenkov.ru](https://letenkov.ru)
-
+Евгений Летенков консультирует команды, которые развивают инженерные платформы и платформы данных. Профессиональная информация и контакты доступны на сайте [letenkov.ru](https://letenkov.ru).

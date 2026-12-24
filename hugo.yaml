@@ -1,5 +1,63 @@
 # Hugo configuration file
 title: Letenkov I/O
+defaultContentLanguage: ru
+defaultContentLanguageInSubdir: false
+
+languages:
+  en:
+    languageName: English
+    languageCode: en-US
+    weight: 1
+    menus:
+      main:
+        - name: Projects
+          pageRef: /projects
+          weight: 1
+        - name: Research
+          pageRef: /research
+          weight: 2
+        - name: Docs
+          pageRef: /docs
+          weight: 3
+        - name: About
+          pageRef: /about
+          weight: 4
+        - name: Search
+          weight: 5
+          params:
+            type: search
+        - name: GitHub
+          weight: 6
+          url: "https://github.com/letenkov-io/"
+          params:
+            icon: github
+  ru:
+    languageName: Русский
+    languageCode: ru-RU
+    weight: 2
+    menus:
+      main:
+        - name: Проекты
+          pageRef: /projects
+          weight: 1
+        - name: Исследования
+          pageRef: /research
+          weight: 2
+        - name: Документация
+          pageRef: /docs
+          weight: 3
+        - name: О проекте
+          pageRef: /about
+          weight: 4
+        - name: Поиск
+          weight: 5
+          params:
+            type: search
+        - name: GitHub
+          weight: 6
+          url: "https://github.com/letenkov-io/"
+          params:
+            icon: github
 
 # import hextra as module
 module:
@@ -15,24 +73,6 @@ markup:
   # enable hextra syntax highlight
   highlight:
     noClasses: false
-
-menu:
-  main:
-    - name: Docs
-      pageRef: /docs
-      weight: 1
-    - name: About
-      pageRef: /about
-      weight: 2
-    - name: Search
-      weight: 4
-      params:
-        type: search
-    - name: GitHub
-      weight: 5
-      url: "https://github.com/letenkov-io/"
-      params:
-        icon: github
 
 params:
   navbar:
